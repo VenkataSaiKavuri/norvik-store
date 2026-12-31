@@ -16,6 +16,13 @@ const author = ['-c', `user.name=${git(ROOT, 'config', 'user.name')}`, '-c', `us
 git(DIST, 'init', '-q', '-b', 'gh-pages');
 git(DIST, '-c', 'core.safecrlf=false', 'add', '-A');
 git(DIST, ...author, 'commit', '-q', '-m', `Deploy ${new Date().toISOString()}`);
-git(DIST, 'push', '--force', remote, 'gh-pages');
+// Prefer the GitHub CLI's sign-in for this one push, so that a different account saved in
+// Git Credential Manager is not picked up by mistake. No git settings are changed.
+let signIn = [];
+try {
+  execFileSync('gh', ['auth', 'status'], { stdio: 'ignore' });
+  signIn = ['-c', 'credential.helper=', '-c', 'credential.helper=!gh auth git-credential'];
+} catch { /* no GitHub CLI: use git's own sign-in */ }
+git(DIST, ...signIn, 'push', '--force', remote, 'gh-pages');
 fs.rmSync(path.join(DIST, '.git'), { recursive: true, force: true });
 console.log('Published to the gh-pages branch. The live site updates in a minute or two.');
