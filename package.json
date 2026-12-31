@@ -1,0 +1,22 @@
+{
+  "name": "norvik-menswear-store",
+  "version": "2.0.0",
+  "description": "norvik \u2014 menswear e-commerce store with a Node.js + SQLite backend, UPI sample gateway and Cash on Delivery",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "reset": "node src/reset.js",
+    "test": "node tests/api.test.js",
+    "build:pages": "node tools/build-pages.mjs",
+    "preview:pages": "node tools/preview-pages.mjs",
+    "deploy:pages": "node tools/deploy-pages.mjs",
+    "images": "node tools/render-images.mjs && node tools/render-site-images.mjs",
+    "qa": "node tools/qa-flow.mjs",
+    "qa:admin": "node tools/qa-admin.mjs",
+    "qa:layout": "node tools/qa-responsive.mjs"
+  }
+}
